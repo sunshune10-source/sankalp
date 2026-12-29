@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="संकल्प Sankalp" />
+  <meta name="theme-color" content="#C2410C" />
+  <title>संकल्प Sankalp — Global Nepali &amp; Hindu Pandit Directory</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-[#FFFBF5] text-gray-800">
+
+  <header class="bg-gradient-to-r from-amber-700 via-amber-600 to-orange-600 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center font-bold text-xl shadow">ॐ</div>
+        <div>
+          <h1 class="text-xl font-bold leading-none">संकल्प <span class="font-semibold">Sankalp</span></h1>
+          <p class="text-xs text-amber-100 mt-1">Global Nepali &amp; Hindu Pandit Directory</p>
+        </div>
+      </div>
+      <button onclick="toggleModal(true)" class="bg-white text-amber-900 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-full shadow">+ Join as Pandit</button>
+    </div>
+  </header>
+
+  <section class="bg-amber-100/70 border-b border-amber-300">
+    <div class="max-w-5xl mx-auto px-4 py-5">
+      <div class="bg-white border border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-amber-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase mb-2">🎥 Live from Nepal • Land of Pashupatinath</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-gray-900">पशुपतिनाथको पुण्यभूमि नेपालबाट प्रत्यक्ष अनलाइन पूजा</h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1 max-w-2xl">Live Sankalpa, Rudri, Bagalamukhi Path, Hanuman Pooja, Mahamrityunjaya Jaap, Graha Shanti, Shraddha &amp; Cheena readings via WhatsApp Video or Zoom with verified Kathmandu pandits for USA, UK, Australia, Canada &amp; global time zones.</p>
+        </div>
+        <button onclick="showNepalLive()" class="shrink-0 w-full md:w-auto bg-gradient-to-r from-amber-700 to-orange-600 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl shadow">View Nepal Video Pandits →</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 flex-grow w-full">
+    <div class="bg-white rounded-2xl shadow-sm border border-amber-200 p-4 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div>
+        <label class="block text-xs font-semibold text-gray-600 mb-1">Location (City / Country)</label>
+        <select id="cityFilter" onchange="render()" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-white">
+          <option value="ALL">All Locations Worldwide</option>
+          <option value="Queens, NY">Queens / NYC, USA</option>
+          <option value="Dallas, TX">Dallas / Irving, TX</option>
+          <option value="DMV">DMV (VA / MD / DC)</option>
+          <option value="Bay Area, CA">Bay Area, CA</option>
+          <option value="Toronto">Toronto, Canada</option>
+          <option value="London">London, UK</option>
+          <option value="Sydney">Sydney, Australia</option>
+          <option value="Kathmandu, Nepal">Kathmandu / Nepal (Pashupatinath)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-gray-600 mb-1">Pooja / Path Service</label>
+        <select id="serviceFilter" onchange="render()" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-white">
+          <option value="ALL">All Poojas &amp; Paths</option>
+          <option value="Hanuman Pooja / Sundarkand Path">Hanuman Pooja / Sundarkand (हनुमान पूजा)</option>
+          <option value="Bagalamukhi Path">Bagalamukhi Path (बगलामुखी पाठ)</option>
+          <option value="Satyanarayan Pooja">Satyanarayan Pooja (सत्यनारायण पूजा)</option>
+          <option value="Rudri Pooja">Rudri Pooja (रुद्री पूजा)</option>
+          <option value="Chandi Path">Chandi Path (चण्डी पाठ)</option>
+          <option value="Mahamrityunjaya Jaap">Mahamrityunjaya Jaap (महामृत्युञ्जय जाप)</option>
+          <option value="Nwaran">Nwaran / Naming (न्वारन)</option>
+          <option value="Pasni">Pasni / Rice Feeding (पास्नी)</option>
+          <option value="Bratabandha">Bratabandha (व्रतबन्ध)</option>
+          <option value="Bibaha / Wedding">Bibaha / Wedding (विवाह)</option>
+          <option value="Chaurasi Pooja">Chaurasi Pooja (चौरासी पूजा)</option>
+          <option value="Griha Pravesh">Griha Pravesh (गृह प्रवेश)</option>
+          <option value="Vastu Shanti">Vastu Shanti (वास्तु शान्ति)</option>
+          <option value="Graha Shanti">Graha Shanti (ग्रह शान्ति)</option>
+          <option value="Business Opening Pooja">Business Opening Pooja (व्यवसाय पूजा)</option>
+          <option value="Saptaha Path">Saptaha / Purana Path (सप्ताह पाठ)</option>
+          <option value="Shraddha">Shraddha / Pitri Karya (श्राद्ध)</option>
+          <option value="Kriya Karma">Antyeshti / Kriya Karma (क्रिया कर्म)</option>
+          <option value="Cheena / Kundali">Cheena / Kundali Reading (चिना हेर्ने)</option>
+          <option value="Online Video Pooja">Online Video Call Pooja (अनलाइन पूजा)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-gray-600 mb-1">Language</label>
+        <select id="langFilter" onchange="render()" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-white">
+          <option value="ALL">All Languages</option>
+          <option value="Nepali">Nepali (नेपाली)</option>
+          <option value="Sanskrit">Sanskrit (संस्कृत)</option>
+          <option value="Hindi">Hindi (हिन्दी)</option>
+          <option value="Newari">Newari (नेवारी)</option>
+          <option value="English">English</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col justify-center gap-1.5">
+        <label class="flex items-center space-x-2 cursor-pointer bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5">
+          <input type="checkbox" id="nepalOnly" onchange="render()" class="w-4 h-4 text-amber-600" />
+          <span class="text-xs font-semibold text-amber-950">🎥 Live from Nepal Only</span>
+        </label>
+        <label class="flex items-center space-x-2 cursor-pointer bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5">
+          <input type="checkbox" id="onlineOnly" onchange="render()" class="w-4 h-4 text-amber-600" />
+          <span class="text-xs font-medium text-amber-950">Online Video Pooja</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-base font-bold text-gray-800">Available Pandits (<span id="count">0</span>)</h3>
+      <button onclick="resetAll()" class="text-xs font-semibold text-amber-700 underline">Reset Filters</button>
+    </div>
+
+    <div id="grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+  </main>
+
+  <footer class="bg-amber-950 text-amber-100 text-xs py-6 mt-10 text-center">
+    <strong>संकल्प Sankalp</strong> — Free Global Nepali &amp; Hindu Pandit Directory • Direct Contact With Pandits
+  </footer>
+
+  <div id="modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-xl">
+      <div class="flex items-center justify-between border-b pb-3 mb-3">
+        <h3 class="text-lg font-bold">List Yourself in Sankalp</h3>
+        <button onclick="toggleModal(false)" class="text-2xl font-bold text-gray-400">&times;</button>
+      </div>
+      <form id="pForm" onsubmit="savePandit(event)" class="space-y-3 text-sm">
+        <input id="pName" required placeholder="Pandit Full Name *" class="w-full rounded-xl border px-3 py-2" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="pCity" class="w-full rounded-xl border px-3 py-2 bg-white">
+            <option value="Queens, NY">Queens, NY</option>
+            <option value="Dallas, TX">Dallas, TX</option>
+            <option value="DMV">DMV (VA/MD/DC)</option>
+            <option value="Bay Area, CA">Bay Area, CA</option>
+            <option value="Toronto">Toronto, Canada</option>
+            <option value="London">London, UK</option>
+            <option value="Sydney">Sydney, Australia</option>
+            <option value="Kathmandu, Nepal">Kathmandu, Nepal</option>
+          </select>
+          <input id="pArea" placeholder="Area (e.g. Astoria / Pashupati)" class="w-full rounded-xl border px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="pPhone" type="tel" required placeholder="WhatsApp / Phone *" class="w-full rounded-xl border px-3 py-2" />
+          <input id="pLangs" value="Nepali, Sanskrit, Hindi" class="w-full rounded-xl border px-3 py-2" />
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-gray-700 mb-1">Select Poojas &amp; Paths *</p>
+          <div id="srvBox" class="grid grid-cols-2 gap-1 max-h-36 overflow-y-auto border rounded-xl p-2 text-xs"></div>
+        </div>
+        <label class="flex items-center space-x-2 text-xs"><input type="checkbox" id="pNepal" /> <span>Based in Nepal (Pashupatinath) — Global Video Pooja</span></label>
+        <label class="flex items-center space-x-2 text-xs"><input type="checkbox" id="pOnline" checked /> <span>Available for Online Video Pooja</span></label>
+        <div class="flex justify-end gap-2 pt-2 border-t">
+          <button type="button" onclick="toggleModal(false)" class="px-4 py-2 rounded-xl border">Cancel</button>
