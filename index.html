@@ -149,9 +149,6 @@
         </div>
         <label class="flex items-center space-x-2 text-xs"><input type="checkbox" id="pNepal" /> <span>Based in Nepal (Pashupatinath) — Global Video Pooja</span></label>
         <label class="flex items-center space-x-2 text-xs"><input type="checkbox" id="pOnline" checked /> <span>Available for Online Video Pooja</span></label>
-        <div class="flex justify-end gap-2 pt-2 border-t"></div>
-        <label class="flex items-center space-x-2 text-xs"><input type="checkbox" id="pNepal" /> <span>Based in Nepal (Pashupatinath) — Global Video Pooja</span></label>
-        <label class="flex items-center space-x-2 text-xs"><input type="checkbox" id="pOnline" checked /> <span>Available for Online Video Pooja</span></label>
         <div class="flex justify-end gap-2 pt-2 border-t">
           <button type="button" onclick="toggleModal(false)" class="px-4 py-2 rounded-xl border">Cancel</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 text-white font-semibold">Add to Directory</button>
@@ -165,9 +162,11 @@
     const STARTERS = [
       { name: "Pandit Bishnu Prasad Acharya (Sample)", city: "Queens, NY", area: "Jackson Heights, Woodside & Astoria", phone: "17185550101", langs: ["Nepali","Sanskrit","Hindi","English"], nepal: false, online: true, services: ["Hanuman Pooja / Sundarkand Path","Bagalamukhi Path","Satyanarayan Pooja","Rudri Pooja","Nwaran","Bratabandha","Griha Pravesh","Graha Shanti","Shraddha","Online Video Pooja"] },
       { name: "Acharya Madhav Prasad Timalsina (Sample)", city: "Kathmandu, Nepal", area: "Pashupatinath / Deopatan (Global Video)", phone: "9779841000000", langs: ["Nepali","Sanskrit","Hindi"], nepal: true, online: true, services: ["Hanuman Pooja / Sundarkand Path","Bagalamukhi Path","Rudri Pooja","Mahamrityunjaya Jaap","Saptaha Path","Graha Shanti","Shraddha","Cheena / Kundali","Online Video Pooja"] },
-      { name: "Acharya Keshav Raj Subedi (Sample)", city: "Queens, NY", area: "Ridgewood, Elmhurst & LIC", phone: "17185550102", langs: ["Nepali","Sanskrit","English"], nepal: false, online: true, services: ["Bagalamukhi Path","Chandi Path","Mahamrityunjaya Jaap","Pasni","Bibaha / Wedding","Vastu Shanti","Cheena / Kundali","Online Video Pooja"] }
+      { name: "Acharya Keshav Raj Subedi (Sample)", city: "Queens, NY", area: "Ridgewood, Elmhurst & LIC", phone: "17185550102", langs: ["Nepali","Sanskrit","English"], nepal: false, online: true, services: ["Bagalamukhi Path","Chandi Path","Mahamrityunjaya Jaap","Pasni","Bibaha / Wedding","Vastu Shanti","Cheena / Kundali","Online Video Pooja"] },
+      { name: "Pandit Ramesh Prasad Sharma (Sample)", city: "Kathmandu, Nepal", area: "Boudha & Pashupatinath (Global Video)", phone: "9779841000001", langs: ["Nepali","Sanskrit","Hindi","English"], nepal: true, online: true, services: ["Satyanarayan Pooja","Rudri Pooja","Chandi Path","Mahamrityunjaya Jaap","Pasni","Bibaha / Wedding","Graha Shanti","Online Video Pooja"] }
     ];
     let list = JSON.parse(localStorage.getItem("sankalp_v3")) || STARTERS;
+    if (!localStorage.getItem("sankalp_v3")) localStorage.setItem("sankalp_v3", JSON.stringify(list));
     const srvBox = document.getElementById("srvBox");
     SERVICES.forEach(s => { srvBox.innerHTML += `<label class="flex items-center space-x-1"><input type="checkbox" value="${s}" class="s-chk" /><span>${s}</span></label>`; });
 
@@ -178,7 +177,7 @@
     function render() {
       const c = document.getElementById("cityFilter").value, s = document.getElementById("serviceFilter").value, l = document.getElementById("langFilter").value, n = document.getElementById("nepalOnly").checked, o = document.getElementById("onlineOnly").checked;
       const items = list.filter(p => (c==="ALL"||p.city===c) && (s==="ALL"||p.services.includes(s)) && (l==="ALL"||p.langs.some(x=>x.toLowerCase()===l.toLowerCase())) && (!n||p.nepal) && (!o||p.online));
-      document.getElementById("cnt").textContent = items.length;
+      document.getElementById("count").textContent = items.length;
       const g = document.getElementById("grid");
       g.innerHTML = items.length ? "" : `<div class="col-span-full bg-white border border-amber-200 rounded-2xl p-8 text-center text-gray-500">No pandits matched. Tap <strong>Reset Filters</strong> or <strong>Live from Nepal Only</strong>.</div>`;
       items.forEach(p => {
@@ -186,7 +185,7 @@
         const msg = encodeURIComponent(`Namaste ${p.name}, I found your profile on Sankalp and would like to inquire about a Pooja.`);
         const bdg = p.nepal ? `<span class="bg-amber-100 text-amber-900 border border-amber-400 text-[11px] font-bold px-2.5 py-0.5 rounded-full">🇳🇵 Live from Nepal • Pashupatinath</span>` : (p.online ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">🎥 Video Pooja</span>` : "");
         const tags = p.services.map(x => `<span class="bg-amber-50 text-amber-900 border border-amber-200 text-[11px] px-2 py-0.5 rounded-full">${x}</span>`).join("");
-        g.innerHTML += `<div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm flex flex-col justify-between"><div><div class="flex items-start justify-between gap-2 flex-wrap"><div><h4 class="font-bold text-gray-900">${p.name}</h4><p class="text-xs text-amber-800 font-medium mt-0.5">📍 ${p.city} • ${p.area}</p></div>${bdg}</div><p class="text-xs text-gray-500 mt-2"><strong>Languages:</strong> ${p.langs.join(", ")}</p>${p.nepal ? `<p class="text-[11px] text-amber-800 bg-amber-50 rounded-lg px-2.5 py-1 mt-2">Scheduled for USA, UK, Australia, Canada &amp; global time zones via WhatsApp Video / Zoom.</p>` : ""}<div class="flex flex-wrap gap-1.5 mt-3">${tags}</div></div><div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t"><a href="https://wa.me{num}?text=${msg}" target="_blank" class="text-center bg-emerald-600 text-white text-xs font-semibold py-2.5 rounded-xl">${p.nepal ? "Book Nepal Video Pooja" : "WhatsApp Pandit"}</a><a href="tel:+${num}" class="text-center bg-amber-100 text-amber-950 text-xs font-semibold py-2.5 rounded-xl">Call Directly</a></div></div>`;
+        g.innerHTML += `<div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm flex flex-col justify-between"><div><div class="flex items-start justify-between gap-2 flex-wrap"><div><h4 class="font-bold text-gray-900">${p.name}</h4><p class="text-xs text-amber-800 font-medium mt-0.5">📍 ${p.city} • ${p.area}</p></div>${bdg}</div><p class="text-xs text-gray-500 mt-2"><strong>Languages:</strong> ${p.langs.join(", ")}</p>${p.nepal ? `<p class="text-[11px] text-amber-800 bg-amber-50 rounded-lg px-2.5 py-1 mt-2">Scheduled for USA, UK, Australia, Canada &amp; global time zones via WhatsApp Video / Zoom.</p>` : ""}<div class="flex flex-wrap gap-1.5 mt-3">${tags}</div></div><div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t"><a href="https://wa.me/${num}?text=${msg}" target="_blank" class="text-center bg-emerald-600 text-white text-xs font-semibold py-2.5 rounded-xl">${p.nepal ? "Book Nepal Video Pooja" : "WhatsApp Pandit"}</a><a href="tel:+${num}" class="text-center bg-amber-100 text-amber-950 text-xs font-semibold py-2.5 rounded-xl">Call Directly</a></div></div>`;
       });
     }
 
@@ -194,11 +193,13 @@
       e.preventDefault();
       const svcs = Array.from(document.querySelectorAll(".s-chk:checked")).map(x => x.value);
       if (!svcs.length) return alert("Select at least one Pooja or Path.");
-      list.unshift({ name: document.getElementById("pName").value.trim(), city: document.getElementById("pCity").value, area: document.getElementById("pArea").value.trim() || "Local & Surrounding Areas", phone: document.getElementById("pPhone").value.trim(), langs: document.getElementById("pLangs").value.split(",").map(x=>x.trim()).filter(Boolean), nepal: document.getElementById("pNepal").checked, online: document.getElementById("pOnline").checked, services: svcs });
-      localStorage.setItem("sankalp_v3", JSON.stringify(list));
+      const pandit = { name: document.getElementById("pName").value.trim(), city: document.getElementById("pCity").value, area: document.getElementById("pArea").value.trim() || "Local & Surrounding Areas", phone: document.getElementById("pPhone").value.trim(), langs: document.getElementById("pLangs").value.split(",").map(x=>x.trim()).filter(Boolean), nepal: document.getElementById("pNepal").checked, online: document.getElementById("pOnline").checked, services: svcs };
+      const updatedList = [pandit, ...list];
+      localStorage.setItem("sankalp_v3", JSON.stringify(updatedList));
+      list = updatedList;
       document.getElementById("pForm").reset();
       toggleModal(false);
-      render();
+      resetAll();
     }
     render();
   </script>
