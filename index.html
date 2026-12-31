@@ -270,7 +270,8 @@
         setDirectoryStatus("Your pandit listing was added to the directory.");
         resetAll();
       } catch (error) {
-        status.textContent = "Could not save your listing. Check the pandits table columns and public insert policy, then try again.";
+status.textContent = "Error: " + error.message;
+
         status.classList.remove("hidden");
         console.error("Could not save pandit to Supabase:", error);
       } finally {
